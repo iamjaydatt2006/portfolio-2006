@@ -541,26 +541,6 @@
   dd { font-size: var(--fs-base); font-weight: 500; overflow-wrap: break-word; word-break: break-word; }
   a { display: inline-flex; align-items: center; }
 }
-  font-size: var(--fs-sm);
-  color: var(--color-muted);
-}
-
-.contact__list {
-  max-width: 36rem;
-  margin-top: var(--space-4);
-
-  > div {
-    display: grid;
-    gap: 0.125rem;
-    padding-block: 0.75rem;
-    border-top: 1px solid var(--color-border);
-
-    &:last-child { border-bottom: 1px solid var(--color-border); }
-  }
-
-  dt { font-size: var(--fs-sm); color: var(--color-muted); }
-  dd { overflow-wrap: anywhere; }
-}
 
 .not-found { border-top: 0; }
 

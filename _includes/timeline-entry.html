@@ -1,4 +1,4 @@
-{%- comment -%} Params: period, title, subtitle, subtitle_url, text, items, tag {%- endcomment -%}
+{%- comment -%} Params: period, title, subtitle, subtitle_url, text, items, tag, meta {%- endcomment -%}
 <li class="timeline__entry">
   <p class="timeline__period">{{ include.period }}</p>
   <div class="timeline__body">
@@ -8,6 +8,7 @@
       {%- if include.subtitle_url -%}
       <a href="{{ include.subtitle_url }}" target="_blank" rel="noopener noreferrer">{{ include.subtitle }}<span class="sr-only"> (opens in new tab)</span></a>
       {%- else -%}{{ include.subtitle }}{%- endif -%}
+      {%- if include.meta %}<span class="muted"> &middot; {{ include.meta }}</span>{% endif -%}
     </p>
     {%- if include.text %}<p class="timeline__text">{{ include.text }}</p>{% endif %}
     {%- if include.items %}

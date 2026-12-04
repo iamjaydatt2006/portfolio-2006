@@ -3,10 +3,11 @@
 # Restart `jekyll serve` after editing this file.
 # ---------------------------------------------------------------------------
 title: Jaydatt Khodave
-tagline: Computer Science Engineering Student & Software Developer
+tagline: B.Tech CSE Student | Software & Full-Stack Web Developer
 description: >-
-  Portfolio of Jaydatt Khodave, a Computer Science Engineering student at MGM
-  University building modern websites, web applications, and digital solutions.
+  Portfolio of Jaydatt Khodave, a B.Tech Computer Science & Engineering student
+  at MGM University focused on software engineering, full-stack web development,
+  and building practical digital products.
 lang: en
 locale: en_IN
 
@@ -19,7 +20,7 @@ baseurl: ""
 author:
   name: Jaydatt Khodave
   short_name: Jaydatt
-  job_title: Computer Science Engineering Student & Software Developer
+  job_title: B.Tech CSE Student | Software & Full-Stack Web Developer
   email: iamjaydatt@gmail.com
   location: Maharashtra, India
   region: Maharashtra
@@ -46,11 +47,11 @@ resume_path: /assets/resume.pdf
 # Optional small status line in the hero. Set `enabled: false` to hide it.
 availability:
   enabled: true
-  text: Open to projects and collaboration
+  text: Open to projects, collaboration, and learning opportunities
 
 # Social preview image (1200x630 PNG recommended).
 og_image: /assets/images/og-image.png
-og_image_alt: "Jaydatt Khodave, Computer Science Engineering Student & Software Developer"
+og_image_alt: "Jaydatt Khodave, B.Tech CSE student and software & full-stack web developer"
 theme_color: "#ffffff"
 
 plugins:

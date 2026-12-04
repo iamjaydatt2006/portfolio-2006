@@ -3,7 +3,8 @@
     <div class="site-footer__top">
       <div class="site-footer__about">
         <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.author.short_name }}, home">{{ site.author.short_name }}</a>
-        <p>Computer Science Engineering student and software developer from {{ site.author.location }}. Founder of <a href="{{ site.organization.url }}" target="_blank" rel="noopener noreferrer">{{ site.organization.name }}<span class="sr-only"> (opens in new tab)</span></a>.</p>
+        <p class="site-footer__tagline">Software &amp; Full-Stack Web Developer</p>
+        <p>B.Tech CSE student at {{ site.author.university }}, building practical web products and digital tools. Founder of <a href="{{ site.organization.url }}" target="_blank" rel="noopener noreferrer">{{ site.organization.name }}<span class="sr-only"> (opens in new tab)</span></a>.</p>
       </div>
       <nav class="site-footer__col" aria-label="Footer">
         <h2 class="site-footer__heading">Pages</h2>
@@ -15,16 +16,16 @@
       </nav>
       <div class="site-footer__col">
         <h2 class="site-footer__heading">Elsewhere</h2>
-        <ul>
-          <li><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
-          <li><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank">LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
-          <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+        <ul class="site-footer__social">
+          <li><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a></li>
         </ul>
       </div>
     </div>
     <div class="site-footer__bottom">
-      <p>&copy; {{ 'now' | date: '%Y' }} {{ site.author.name }}</p>
-      <a href="#top">Back to top</a>
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ site.author.name }}. Built with Jekyll.</p>
+      <a class="back-to-top" href="#top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Back to top</a>
     </div>
   </div>
 </footer>

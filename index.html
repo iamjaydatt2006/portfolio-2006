@@ -1,7 +1,7 @@
 ---
 title: Home
-seo_title: Jaydatt Khodave | Computer Science Student & Software Developer
-description: Portfolio of Jaydatt Khodave, a Computer Science Engineering student at MGM University building modern websites, web applications, and digital solutions.
+seo_title: Jaydatt Khodave | Software & Full-Stack Web Developer
+description: Portfolio of Jaydatt Khodave, a B.Tech CSE student at MGM University building practical software, full-stack web applications, and modern digital products.
 layout: default
 permalink: /
 ---
@@ -9,11 +9,11 @@ permalink: /
 
 <section class="section" aria-labelledby="intro-title">
   <div class="container section__grid">
-    <h2 class="section__title section__title--display" id="intro-title">A little about what I do.</h2>
+    <h2 class="section__title section__title--display" id="intro-title">Building useful software, one project at a time.</h2>
     <div class="section__body prose">
-      <p>I'm studying Computer Science &amp; Engineering and spend most of my time on software development, with a particular interest in full-stack web development. I like building practical digital products, and I treat technology as something to keep learning rather than something to finish.</p>
-      <p>I'm also the founder of <a href="{{ site.organization.url }}" target="_blank" rel="noopener noreferrer">{{ site.organization.name }}<span class="sr-only"> (opens in new tab)</span></a>, where I work on websites and digital products.</p>
-      <p><a class="link-more" href="{{ '/about/' | relative_url }}">Read the full story</a></p>
+      <p>I'm a B.Tech Computer Science &amp; Engineering student at {{ site.author.university }} with a focus on software engineering and full-stack web development. I enjoy taking an idea from interface to backend&mdash;building practical, maintainable products that people can actually use.</p>
+      <p>I'm also the founder of <a href="{{ site.organization.url }}" target="_blank" rel="noopener noreferrer">{{ site.organization.name }}<span class="sr-only"> (opens in new tab)</span></a>, where I work on websites, developer tools, and digital products.</p>
+      <p><a class="link-more" href="{{ '/about/' | relative_url }}">More about me</a></p>
     </div>
   </div>
 </section>
@@ -36,12 +36,13 @@ permalink: /
 <section class="section" aria-labelledby="interests-title">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-head__title" id="interests-title">Technical interests</h2>
-      <a class="link-more" href="{{ '/skills/' | relative_url }}">See skills</a>
+      <h2 class="section-head__title" id="interests-title">What I work with</h2>
+      <a class="link-more" href="{{ '/skills/' | relative_url }}">View all skills</a>
     </div>
     <ul class="interests">
       {%- for item in site.data.interests %}
       <li>
+        <span class="interests__icon" aria-hidden="true"><i class="fa-solid {{ item.icon }}"></i></span>
         <h3 class="interests__title">{{ item.title }}</h3>
         <p>{{ item.text }}</p>
       </li>

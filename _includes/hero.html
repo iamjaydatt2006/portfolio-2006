@@ -1,19 +1,21 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__grid">
     <div class="hero__main">
+      <p class="eyebrow hero__eyebrow">B.Tech CSE Student &middot; Software &amp; Full-Stack Web Developer</p>
       <h1 class="hero__title" id="hero-title">
         <span class="hero__hello">Hello, I'm {{ site.author.short_name }}.</span>
-        I build digital experiences through software and web technologies.
+        I build practical software and web products that solve real problems.
       </h1>
-      <p class="hero__lead">I'm a Computer Science Engineering student and software developer from {{ site.author.location }}, interested in building practical, scalable, and user-focused digital products.</p>
+      <p class="hero__lead">I'm {{ site.author.name }}, a Computer Science &amp; Engineering student at {{ site.author.university }}. I focus on full-stack web development, backend and API development, and modern web infrastructure&mdash;turning ideas into reliable, usable digital products.</p>
       <div class="actions">
-        <a class="button button--primary" href="{{ '/projects/' | relative_url }}">Explore My Work</a>
-        <a class="button" href="{{ '/about/' | relative_url }}">About Me</a>
+        <a class="button button--primary" href="{{ '/projects/' | relative_url }}">Explore Projects</a>
+        <a class="button" href="{{ '/contact/' | relative_url }}">Contact Me</a>
+        <a class="button" href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank">View GitHub<span class="sr-only"> (opens in new tab)</span></a>
       </div>
       <ul class="hero__links" aria-label="Profiles">
-        <li><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
-        <li><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank">LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
-        <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+        <li><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+        <li><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
+        <li><a href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a></li>
       </ul>
     </div>
 

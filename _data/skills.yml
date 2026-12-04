@@ -1,26 +1,51 @@
-- category: Frontend
-  description: Building responsive, accessible interfaces.
+- category: Frontend Development
+  icon: fa-display
+  description: Building responsive, accessible user interfaces.
   items:
     - HTML5
     - CSS3
     - JavaScript
     - React
     - Responsive Design
-- category: Backend
-  description: Server-side logic and the APIs that connect products.
+- category: Backend Development
+  icon: fa-server
+  description: Server-side logic and application foundations.
   items:
     - Node.js
     - PHP
-    - REST APIs
+- category: Programming Languages
+  icon: fa-code
+  description: Languages I use for web and software development.
+  items:
+    - JavaScript
+    - PHP
 - category: Databases
+  icon: fa-database
   description: Storing and querying application data.
   items:
     - MySQL
     - Firebase
-- category: Tools & Platforms
-  description: Version control, hosting, and the everyday environment.
+- category: APIs & Integrations
+  icon: fa-plug
+  description: Connecting services and product features.
+  items:
+    - REST APIs
+- category: Cloud & Infrastructure
+  icon: fa-cloud
+  description: Deployment and web infrastructure.
+  items:
+    - Cloudflare
+    - Cloudflare Pages
+- category: Development Tools
+  icon: fa-screwdriver-wrench
+  description: The everyday development environment.
+  items:
+    - Linux
+    - VS Code
+- category: Version Control & Deployment
+  icon: fa-code-branch
+  description: Source control and shipping work.
   items:
     - Git
     - GitHub
-    - Linux
-    - Cloudflare
+    - GitHub Actions

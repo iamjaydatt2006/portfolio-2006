@@ -43,13 +43,13 @@
   if (copyButton && navigator.clipboard && window.isSecureContext) {
     var status = document.querySelector('[data-copy-status]');
     var visible = document.querySelector('[data-copy-visible]');
-    var original = copyButton.textContent;
+    var original = copyButton.innerHTML;
     var timer;
 
     copyButton.hidden = false;
     copyButton.addEventListener('click', function () {
       navigator.clipboard.writeText(copyButton.getAttribute('data-copy')).then(function () {
-        copyButton.textContent = 'Copied';
+        copyButton.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Copied';
         if (status) status.textContent = 'Email address copied to clipboard.';
         if (visible) visible.textContent = 'Email address copied to clipboard.';
       }, function () {
@@ -58,7 +58,7 @@
       });
       clearTimeout(timer);
       timer = setTimeout(function () {
-        copyButton.textContent = original;
+        copyButton.innerHTML = original;
         if (status) status.textContent = '';
         if (visible) visible.textContent = '';
       }, 2500);

@@ -2,7 +2,7 @@
 # detail page at /projects/<slug>/. No template edits are needed.
 #
 # Required:  slug, name, category, summary
-# Optional:  featured, year, overview, problem, solution, features[],
+# Optional:  featured, year, status, overview, problem, solution, features[],
 #            technologies[], development (text), url, repo,
 #            image, image_alt, image_width, image_height, screenshots[]
 #            (each: src, alt, width, height)
@@ -14,48 +14,78 @@
   category: Organization Website
   featured: true
   year: 2023
-  summary: The official website of It Is Unique Official, an open-source software and developer platform I founded in 2023.
-  overview: It Is Unique Official is the organization I founded in 2023. Its website is the public home for the organization and its work.
+  status: Live
+  summary: The official website for It Is Unique Official, an open-source software and developer tools venture I founded.
+  overview: It Is Unique Official is an independent, open-source-focused venture I founded in 2023. Its website serves as the public home for the organization, presenting its work and the products built under it.
+  features:
+    - Public-facing home for the organization and its products
+    - Clear presentation of the venture's focus on open-source software and developer tools
+    - Live, accessible website built for a broad audience
   url: https://www.itisuniqueofficial.com
   image: /assets/images/projects/it-is-unique-official.webp
   image_alt: Home page of the It Is Unique Official website
   image_width: 1200
   image_height: 750
-  technologies: []
+  technologies:
+    - HTML
+    - CSS
+    - JavaScript
+    - Cloudflare
 
 - slug: track-pe
   name: Track Pe
   category: Web Application
   featured: true
-  summary: A mobile-first web app with bill splitting and UPI payment tools, built for educational and research purposes.
-  overview: Track Pe is a web application from It Is Unique Official. It offers POS Split, Group Split, and MDR Roast tools around UPI payments, and states that it is for educational and research purposes only.
+  status: Live
+  summary: A mobile-first web app with UPI-related bill-splitting and utility tools, built for educational and research purposes.
+  overview: Track Pe is a web application built under It Is Unique Official. It provides practical UPI-oriented tools&mdash;including POS Split, Group Split, and MDR Roast&mdash;in a mobile-first interface, and is clearly labeled for educational and research purposes only.
+  features:
+    - POS Split tool for splitting amounts in point-of-sale scenarios
+    - Group Split tool for dividing bills among people
+    - MDR Roast utility related to UPI charges
+    - Mobile-first interface designed for quick, on-the-go use
   url: https://track-pe.itisuniqueofficial.com
   image: /assets/images/projects/track-pe.webp
   image_alt: Track Pe web app showing the POS Split screen
   image_width: 1200
   image_height: 750
-  technologies: []
+  technologies:
+    - HTML
+    - CSS
+    - JavaScript
+    - Cloudflare
 
 - slug: the-ridhu-times
   name: The Ridhu Times
   category: News Website
   featured: true
+  status: Live
   summary: An online news website covering India, world, politics, business, sports, entertainment, technology, and more.
-  overview: The Ridhu Times is a news website that publishes articles across sections such as India, World, Politics, Business, Sports, Entertainment, Technology, Crime, and City, with web stories and an RSS feed.
+  overview: The Ridhu Times is a news website that publishes articles across sections such as India, World, Politics, Business, Sports, Entertainment, Technology, Crime, and City. It is structured for regular publishing with web stories and an RSS feed.
+  features:
+    - Multi-section news coverage across national and global topics
+    - Web stories and RSS feed support for content distribution
+    - Category-based navigation for browsing by topic
   image: /assets/images/projects/the-ridhu-times.webp
   image_alt: Masthead and navigation of The Ridhu Times website
   image_width: 1200
   image_height: 750
-  technologies: []
+  technologies:
+    - Web Platform
+    - CMS
 
 - slug: school-erp
   name: School ERP Portal
   category: Management System
   featured: true
-  summary: A School Management ERP system for handling school administration in one place.
-  overview: School ERP Portal is a school management ERP system. A public demo and source repository are not available at the moment.
+  status: In development
+  summary: A school management ERP concept for handling day-to-day school administration in one place.
+  overview: School ERP Portal is a school management system project aimed at bringing common administrative tasks into a single portal. A public demo and source repository are not available at the moment.
+  features:
+    - Centralized portal for school administration workflows
+    - Designed to organize management tasks in one system
   image: /assets/images/projects/school-erp-placeholder.webp
-  image_alt: "Placeholder for School ERP Portal. A screenshot is not available."
+  image_alt: "Placeholder graphic for School ERP Portal. A screenshot is not available."
   image_width: 1200
   image_height: 750
   technologies: []
@@ -64,14 +94,16 @@
   name: Personal Portfolio
   category: Portfolio
   featured: false
-  summary: This website. A static, typography-focused portfolio built with Jekyll and deployed on Cloudflare Pages.
-  overview: My personal website, built as a static Jekyll site with data-driven pages for projects, skills, experience, and education.
+  status: Live
+  summary: This website&mdash;a static, typography-focused portfolio built with Jekyll and deployed on Cloudflare Pages.
+  overview: My personal portfolio website, built as a static Jekyll site. It uses data-driven templates for projects, skills, experience, and education so content stays consistent and easy to maintain.
   features:
     - Multi-page architecture with a dedicated page for each project
-    - Content managed through Jekyll data files
-    - Structured data and metadata for search engines
+    - Content managed through Jekyll data files and reusable includes
+    - Structured data and metadata for search engines and social sharing
     - Responsive, keyboard-accessible layout with no frontend framework
   url: https://jaydatt.pages.dev
+  repo: https://github.com/iamjaydatt2006/portfolio-2006
   technologies:
     - Jekyll
     - Liquid

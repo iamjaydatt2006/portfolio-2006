@@ -11,7 +11,7 @@
   </a>
   {%- endif %}
   <div class="project__body">
-    <p class="project__category">{{ p.category }}{% if p.year %} · {{ p.year }}{% endif %}</p>
+    <p class="project__category">{{ p.category }}{% if p.year %} &middot; {{ p.year }}{% endif %}{% if p.status %} &middot; <span class="project__status">{{ p.status }}</span>{% endif %}</p>
     <{{ tag }} class="project__name"><a href="{{ detail }}">{{ p.name }}</a></{{ tag }}>
     <p class="project__summary">{{ p.summary }}</p>
     {%- if p.technologies and p.technologies.size > 0 %}
@@ -20,12 +20,12 @@
     </ul>
     {%- endif %}
     <ul class="project__links">
-      <li><a href="{{ detail }}">Details<span class="sr-only"> for {{ p.name }}</span></a></li>
+      <li><a href="{{ detail }}">View details<span class="sr-only"> for {{ p.name }}</span></a></li>
       {%- if p.url %}
       <li><a href="{{ p.url }}" target="_blank" rel="noopener noreferrer">Live site<span class="sr-only"> for {{ p.name }} (opens in new tab)</span></a></li>
       {%- endif %}
       {%- if p.repo %}
-      <li><a href="{{ p.repo }}" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> code for {{ p.name }} (opens in new tab)</span></a></li>
+      <li><a href="{{ p.repo }}" target="_blank" rel="noopener noreferrer">Source code<span class="sr-only"> for {{ p.name }} (opens in new tab)</span></a></li>
       {%- endif %}
     </ul>
   </div>

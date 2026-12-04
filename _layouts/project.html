@@ -5,7 +5,7 @@ layout: default
 <header class="page-intro">
   <div class="container">
     {%- include breadcrumbs.html -%}
-    <p class="eyebrow">{{ project.category }}</p>
+    <p class="eyebrow">{{ project.category }}{% if project.status %} &middot; {{ project.status }}{% endif %}</p>
     <h1 class="page-intro__title">{{ project.name }}</h1>
     <p class="page-intro__lead">{{ project.summary }}</p>
     {%- if project.url or project.repo %}
@@ -17,6 +17,8 @@ layout: default
       <a class="button" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">View source code<span class="sr-only"> (opens in new tab)</span></a>
       {%- endif %}
     </div>
+    {%- else %}
+    <p class="muted project-note">A public demo or source repository is not available for this project at the moment.</p>
     {%- endif %}
   </div>
 </header>
@@ -31,6 +33,9 @@ layout: default
   <div class="container">
     <dl class="facts">
       <div><dt>Category</dt><dd>{{ project.category }}</dd></div>
+      {%- if project.status %}
+      <div><dt>Status</dt><dd>{{ project.status }}</dd></div>
+      {%- endif %}
       {%- if project.year %}
       <div><dt>Year</dt><dd>{{ project.year }}</dd></div>
       {%- endif %}
@@ -38,7 +43,10 @@ layout: default
       <div><dt>Technologies</dt><dd>{{ project.technologies | join: ', ' }}</dd></div>
       {%- endif %}
       {%- if project.url %}
-      <div><dt>Website</dt><dd><a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.url | remove: 'https://' | split: '/' | join: '/' }}<span class="sr-only"> (opens in new tab)</span></a></dd></div>
+      <div><dt>Live site</dt><dd><a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.url | remove: 'https://' | remove: 'http://' | split: '/' | join: '/' }}<span class="sr-only"> (opens in new tab)</span></a></dd></div>
+      {%- endif %}
+      {%- if project.repo %}
+      <div><dt>Source</dt><dd><a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">{{ project.repo | remove: 'https://' | remove: 'http://' }}<span class="sr-only"> (opens in new tab)</span></a></dd></div>
       {%- endif %}
     </dl>
   </div>
@@ -60,7 +68,7 @@ layout: default
 {%- if project.features and project.features.size > 0 %}
 <section class="section" aria-labelledby="features-title">
   <div class="container section__grid">
-    <h2 class="section__title" id="features-title">Features</h2>
+    <h2 class="section__title" id="features-title">Key features</h2>
     <div class="section__body">
       <ul class="list-rules">
         {%- for feature in project.features %}
@@ -90,7 +98,7 @@ layout: default
 <section class="section" aria-labelledby="related-title">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-head__title" id="related-title">Related projects</h2>
+      <h2 class="section-head__title" id="related-title">More projects</h2>
       <a class="link-more" href="{{ '/projects/' | relative_url }}">All projects</a>
     </div>
     <ul class="grid-projects">

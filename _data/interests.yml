@@ -1,12 +1,18 @@
 - title: Frontend Development
-  text: Responsive, accessible interfaces built on modern web standards.
+  icon: fa-display
+  text: Building responsive, accessible interfaces with modern web standards.
 - title: Backend Development
-  text: Server-side logic and data handling with Node.js and PHP.
-- title: Web Applications
-  text: Practical products, from the interface down to the data.
+  icon: fa-server
+  text: Server-side logic, data handling, and application structure.
 - title: API Development
-  text: Designing and working with REST APIs.
-- title: Cloud Technologies
+  icon: fa-plug
+  text: Designing and integrating REST APIs that connect products end to end.
+- title: Cloud & Infrastructure
+  icon: fa-cloud
   text: Deploying and running projects on platforms such as Cloudflare.
 - title: Software Engineering
-  text: Maintainable code and sound computer science fundamentals.
+  icon: fa-code
+  text: Maintainable code, clear structure, and solid computer science fundamentals.
+- title: Problem Solving
+  icon: fa-lightbulb
+  text: Breaking down real problems into practical, working digital solutions.

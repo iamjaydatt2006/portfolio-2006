@@ -21,7 +21,6 @@
     - Public-facing home for the organization and its products
     - Clear presentation of the venture's focus on open-source software and developer tools
     - Live, accessible website built for a broad audience
-  url: https://www.itisuniqueofficial.com
   image: /assets/images/projects/it-is-unique-official.webp
   image_alt: Home page of the It Is Unique Official website
   image_width: 1200
@@ -66,6 +65,7 @@
     - Multi-section news coverage across national and global topics
     - Web stories and RSS feed support for content distribution
     - Category-based navigation for browsing by topic
+  url: https://theridhutimes.com
   image: /assets/images/projects/the-ridhu-times.webp
   image_alt: Masthead and navigation of The Ridhu Times website
   image_width: 1200

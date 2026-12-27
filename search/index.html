@@ -1,0 +1,39 @@
+---
+title: Search
+seo_title: Search | Jaydatt Khodave
+description: Search articles, projects, products and pages on the Jaydatt Khodave portfolio.
+permalink: /search/
+lead: Search articles, projects, products and pages across this site.
+search_exclude: true
+noindex: true
+sitemap: false
+---
+<section class="section section--first" aria-labelledby="search-title">
+  <div class="container" data-search data-index="{{ '/search.json' | relative_url }}">
+    <h2 class="sr-only" id="search-title">Search the site</h2>
+    <form class="search-form" action="{{ '/search/' | relative_url }}" method="get" role="search">
+      <label class="field__label" for="q">Search term</label>
+      <div class="search-form__row">
+        <input class="field__input" type="search" id="q" name="q" autocomplete="off" data-search-input placeholder="Try a project, product, topic or technology">
+        <button class="button button--primary" type="submit">Search</button>
+      </div>
+      <div class="field search-form__type" data-search-types hidden>
+        <label class="field__label" for="search-type">Show</label>
+        <select class="field__input" id="search-type" data-search-type>
+          <option value="">Everything</option>
+          <option value="Article">Articles</option>
+          <option value="Project">Projects</option>
+          <option value="Product">Products</option>
+          <option value="Page">Pages</option>
+        </select>
+      </div>
+    </form>
+    <p class="search-status" role="status" aria-live="polite" data-search-status></p>
+    <ol class="search-results" data-search-results></ol>
+    <noscript>
+      <p class="empty">Search needs JavaScript. You can browse instead: <a href="{{ '/blog/' | relative_url }}">blog</a>, <a href="{{ '/projects/' | relative_url }}">projects</a>, <a href="{{ '/products/' | relative_url }}">products</a>.</p>
+    </noscript>
+  </div>
+</section>
+{%- assign search_script = '/assets/js/search.js' | relative_url -%}
+<script src="{{ search_script }}" defer></script>

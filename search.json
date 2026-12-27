@@ -1,0 +1,24 @@
+---
+layout: null
+sitemap: false
+permalink: /search.json
+---
+{%- assign sep = '' -%}
+[
+{%- for post in site.posts %}
+{{ sep }}{ "t": {{ post.title | jsonify }}, "u": {{ post.url | relative_url | jsonify }}, "d": {{ post.description | jsonify }}, "k": "Article", "x": {% capture kw %}{{ post.tags | join: ' ' }} {{ post.categories | join: ' ' }}{% endcapture %}{{ kw | jsonify }}, "b": {{ post.content | strip_html | normalize_whitespace | truncatewords: 120 | jsonify }} }
+{%- assign sep = ',' -%}
+{%- endfor %}
+{%- for product in site.products %}
+{{ sep }}{ "t": {{ product.title | jsonify }}, "u": {{ product.url | relative_url | jsonify }}, "d": {{ product.description | jsonify }}, "k": "Product", "x": {% capture kw %}{{ product.technologies | join: ' ' }} {{ product.features | join: ' ' }} {{ product.category }}{% endcapture %}{{ kw | normalize_whitespace | jsonify }}, "b": {{ product.content | strip_html | normalize_whitespace | truncatewords: 120 | jsonify }} }
+{%- assign sep = ',' -%}
+{%- endfor %}
+{%- for p in site.pages %}
+{%- if p.title and p.description and p.noindex != true and p.search_exclude != true and p.url != '/search/' %}
+{%- assign kind = p.search_type | default: 'Page' %}
+{%- if p.project %}{% capture keywords %}{{ p.project.technologies | join: ' ' }} {{ p.project.category }} {{ p.project.features | join: ' ' }}{% endcapture %}{% else %}{% assign keywords = '' %}{% endif %}
+{{ sep }}{ "t": {{ p.project.name | default: p.title | jsonify }}, "u": {{ p.url | replace: 'index.html', '' | relative_url | jsonify }}, "d": {{ p.description | strip_newlines | strip | jsonify }}, "k": {{ kind | jsonify }}, "x": {{ keywords | normalize_whitespace | jsonify }}, "b": {{ p.project.overview | jsonify }} }
+{%- assign sep = ',' -%}
+{%- endif %}
+{%- endfor %}
+]

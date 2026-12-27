@@ -12,20 +12,22 @@
           {%- for item in site.data.navigation %}
           <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
           {%- endfor %}
+          <li><a href="{{ '/search/' | relative_url }}">Search</a></li>
         </ul>
       </nav>
       <div class="site-footer__col">
         <h2 class="site-footer__heading">Elsewhere</h2>
         <ul class="site-footer__social">
-          <li><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
-          <li><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
-          <li><a href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a></li>
+          <li><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank">{% include icon.html name="github" %} GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank">{% include icon.html name="linkedin" %} LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %} Blog feed (Atom)</a></li>
+          <li><a href="mailto:{{ site.author.email }}">{% include icon.html name="mail" %} Email</a></li>
         </ul>
       </div>
     </div>
     <div class="site-footer__bottom">
       <p>&copy; {{ 'now' | date: '%Y' }} {{ site.author.name }}. Built with Jekyll.</p>
-      <a class="back-to-top" href="#top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+      <a class="back-to-top" href="#top">{% include icon.html name="arrow-up" %} Back to top</a>
     </div>
   </div>
 </footer>

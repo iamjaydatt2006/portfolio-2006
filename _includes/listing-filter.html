@@ -1,0 +1,35 @@
+{%- comment -%}
+  Client-side search and filters for a list marked with data-filter-items.
+  Params: noun (plural, e.g. "projects"), categories, technologies (arrays), id (unique prefix)
+  Everything is hidden until JavaScript runs; without JavaScript the full list stays visible.
+{%- endcomment -%}
+<div class="filter" data-filter data-filter-noun="{{ include.noun }}" hidden>
+  <div class="filter__row">
+    <div class="field">
+      <label class="field__label" for="{{ include.id }}-q">Search {{ include.noun }}</label>
+      <input class="field__input" type="search" id="{{ include.id }}-q" data-filter-search autocomplete="off" placeholder="Name, topic or technology">
+    </div>
+    {%- if include.technologies.size > 1 %}
+    <div class="field">
+      <label class="field__label" for="{{ include.id }}-tech">Technology</label>
+      <select class="field__input" id="{{ include.id }}-tech" data-filter-select="tech">
+        <option value="">All technologies</option>
+        {%- for t in include.technologies %}
+        <option value="{{ t | downcase | escape }}">{{ t }}</option>
+        {%- endfor %}
+      </select>
+    </div>
+    {%- endif %}
+  </div>
+  {%- if include.categories.size > 1 %}
+  <p class="filter__label" id="{{ include.id }}-cat">Filter by category</p>
+  <ul class="filter__list" aria-labelledby="{{ include.id }}-cat">
+    <li><button type="button" class="filter__button" data-filter-value="" aria-pressed="true">All</button></li>
+    {%- for category in include.categories %}
+    <li><button type="button" class="filter__button" data-filter-value="{{ category | downcase | escape }}" aria-pressed="false">{{ category }}</button></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  <p class="filter__status" role="status" aria-live="polite" data-filter-status></p>
+</div>
+<p class="filter__empty" data-filter-empty hidden>No {{ include.noun }} match your search. Try a different term or clear the filters.</p>

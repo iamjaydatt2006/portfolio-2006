@@ -1,0 +1,104 @@
+---
+layout: default
+---
+<header class="page-intro">
+  <div class="container">
+    {%- include breadcrumbs.html -%}
+    <p class="eyebrow">{{ page.category }} &middot; <span class="status-badge status-badge--{{ page.status | slugify }}">{{ page.status }}</span></p>
+    <h1 class="page-intro__title">{{ page.title }}</h1>
+    <p class="page-intro__lead">{{ page.description }}</p>
+    {%- if page.website or page.demo or page.repo or page.docs %}
+    <div class="actions">
+      {%- if page.website %}
+      <a class="button button--primary" href="{{ page.website }}" target="_blank" rel="noopener noreferrer">Visit website<span class="sr-only"> (opens in new tab)</span></a>
+      {%- endif %}
+      {%- if page.demo %}
+      <a class="button" href="{{ page.demo }}" target="_blank" rel="noopener noreferrer">Try the demo<span class="sr-only"> (opens in new tab)</span></a>
+      {%- endif %}
+      {%- if page.docs %}
+      <a class="button" href="{{ page.docs }}" target="_blank" rel="noopener noreferrer">Documentation<span class="sr-only"> (opens in new tab)</span></a>
+      {%- endif %}
+      {%- if page.repo %}
+      <a class="button" href="{{ page.repo }}" target="_blank" rel="noopener noreferrer">Source code<span class="sr-only"> (opens in new tab)</span></a>
+      {%- endif %}
+    </div>
+    {%- endif %}
+  </div>
+</header>
+
+{%- if page.image %}
+<div class="container project-hero">
+  <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="{{ page.image_width }}" height="{{ page.image_height }}" decoding="async" fetchpriority="high">
+</div>
+{%- endif %}
+
+<div class="section section--flush">
+  <div class="container">
+    <dl class="facts">
+      <div><dt>Category</dt><dd>{{ page.category }}</dd></div>
+      <div><dt>Status</dt><dd>{{ page.status }}</dd></div>
+      {%- if page.version %}<div><dt>Version</dt><dd>{{ page.version }}</dd></div>{% endif %}
+      {%- if page.released %}<div><dt>Released</dt><dd><time datetime="{{ page.released | date_to_xmlschema }}">{{ page.released | date: '%-d %B %Y' }}</time></dd></div>{% endif %}
+      {%- if page.last_modified_at %}<div><dt>Last updated</dt><dd><time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%-d %B %Y' }}</time></dd></div>{% endif %}
+      {%- if page.license %}<div><dt>License</dt><dd>{{ page.license }}</dd></div>{% endif %}
+      {%- if page.pricing.label %}<div><dt>Pricing</dt><dd>{{ page.pricing.label }}</dd></div>{% endif %}
+      {%- if page.technologies and page.technologies.size > 0 %}<div><dt>Technologies</dt><dd>{{ page.technologies | join: ', ' }}</dd></div>{% endif %}
+    </dl>
+  </div>
+</div>
+
+{%- if content != blank %}
+<section class="section" aria-labelledby="about-product">
+  <div class="container section__grid">
+    <h2 class="section__title" id="about-product">About {{ page.title }}</h2>
+    <div class="section__body prose">{{ content }}</div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if page.features and page.features.size > 0 %}
+<section class="section" aria-labelledby="product-features">
+  <div class="container section__grid">
+    <h2 class="section__title" id="product-features">Features</h2>
+    <div class="section__body"><ul class="list-rules">{% for feature in page.features %}<li>{{ feature }}</li>{% endfor %}</ul></div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if page.screenshots and page.screenshots.size > 0 %}
+<section class="section" aria-labelledby="product-screens">
+  <div class="container section__grid">
+    <h2 class="section__title" id="product-screens">Screenshots</h2>
+    <div class="section__body screenshots">
+      {%- for shot in page.screenshots %}
+      <img src="{{ shot.src | relative_url }}" alt="{{ shot.alt | escape }}" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async">
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if page.project %}
+{%- assign case_study = site.data.projects | where: 'slug', page.project | first %}
+<section class="section" aria-labelledby="product-project">
+  <div class="container section__grid">
+    <h2 class="section__title" id="product-project">Project write-up</h2>
+    <div class="section__body prose"><p>This product is also part of my project portfolio. <a href="{{ '/projects/' | append: case_study.slug | append: '/' | relative_url }}">Read the {{ case_study.name }} project page</a>.</p></div>
+  </div>
+</section>
+{%- endif %}
+
+{%- assign related = site.products | related_content: page, 'category,technologies', 3, false -%}
+{%- if related.size > 0 %}
+<section class="section" aria-labelledby="related-products">
+  <div class="container">
+    <div class="section-head"><h2 class="section-head__title" id="related-products">Related products</h2><a class="link-more" href="{{ '/products/' | relative_url }}">All products</a></div>
+    <ul class="grid-projects">
+      {%- for item in related %}
+      <li>{% include product-card.html product=item heading="h3" %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+{% include contact-cta.html %}

@@ -1,0 +1,25 @@
+{%- comment -%} BlogPosting for the current post. All values come from the post itself. {%- endcomment -%}
+{%- assign base = site.canonical_url -%}
+{%- assign post_image = page.image | default: site.og_image -%}
+{%- assign modified = page.last_modified_at | default: page.date -%}
+{%- if post_image contains '://' %}{% assign post_image_url = post_image %}{% else %}{% assign post_image_url = base | append: post_image %}{% endif -%}
+    {
+      "@type": "BlogPosting",
+      "@id": "{{ include.page_url }}#article",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": {{ include.page_url | jsonify }} },
+      "url": {{ include.page_url | jsonify }},
+      "headline": {{ page.title | truncate: 110, '' | jsonify }},
+      "description": {{ page.description | strip_newlines | strip | jsonify }},
+      "image": [{{ post_image_url | jsonify }}],
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ modified | date_to_xmlschema | jsonify }},
+      "author": { "@type": "Person", "@id": "{{ base }}/#person", "name": {{ page.author | jsonify }}, "url": "{{ base }}/authors/{{ page.author | slugify }}/" },
+      "publisher": { "@id": "{{ base }}/#person" },
+      "articleSection": {{ page.categories | first | jsonify }},
+{%- if page.tags.size > 0 %}
+      "keywords": {{ page.tags | join: ', ' | jsonify }},
+{%- endif %}
+      "wordCount": {{ page.content | word_total }},
+      "inLanguage": {{ site.lang | jsonify }},
+      "isPartOf": { "@type": "Blog", "@id": "{{ base }}/blog/#blog", "name": "Blog", "url": "{{ base }}/blog/" }
+    },

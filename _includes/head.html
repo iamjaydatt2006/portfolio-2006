@@ -1,21 +1,31 @@
 {%- assign page_title = site.title | append: ' | ' | append: site.tagline -%}
 {%- if page.seo_title -%}
   {%- assign page_title = page.seo_title -%}
+{%- elsif page.layout == 'product' -%}
+  {%- assign page_title = page.title | append: ' | Products | ' | append: site.title -%}
 {%- elsif page.title -%}
   {%- assign page_title = page.title | append: ' | ' | append: site.title -%}
 {%- endif -%}
 {%- assign page_description = page.description | default: site.description | strip_newlines | strip -%}
-{%- assign canonical = site.canonical_url | append: page.url | replace: 'index.html', '' -%}
+{%- assign page_path = page.url | replace: 'index.html', '' -%}
+{%- capture canonical %}{{ site.canonical_url }}{{ page_path }}{% endcapture -%}
+{%- if page.canonical_url != nil and page.canonical_url != '' %}{% assign canonical = page.canonical_url %}{% endif -%}
 {%- assign share_image = page.image | default: site.og_image -%}
-{%- assign og_image = site.canonical_url | append: share_image -%}
+{%- if share_image contains '://' %}{% assign og_image = share_image %}{% else %}{% assign og_image = site.canonical_url | append: share_image %}{% endif -%}
 {%- assign og_alt = page.image_alt | default: site.og_image_alt -%}
-{%- assign og_width = 1200 -%}
-{%- assign og_height = 630 -%}
+{%- if page.image %}
+  {%- assign og_width = page.image_width -%}
+  {%- assign og_height = page.image_height -%}
+{%- else %}
+  {%- assign og_width = 1200 -%}
+  {%- assign og_height = 630 -%}
+{%- endif -%}
+{%- if page.layout == 'post' %}{% assign og_type = 'article' %}{% elsif page.url == '/' %}{% assign og_type = 'profile' %}{% else %}{% assign og_type = 'website' %}{% endif -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page_title | escape }}</title>
 <meta name="description" content="{{ page_description | escape }}">
-<meta name="author" content="{{ site.author.name | escape }}">
+<meta name="author" content="{{ page.author | default: site.author.name | escape }}">
 <meta name="theme-color" content="{{ site.theme_color }}">
 {%- if page.noindex %}
 <meta name="robots" content="noindex, follow">
@@ -23,20 +33,34 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 {%- endif %}
 <link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} blog feed" href="{{ '/feed.xml' | relative_url }}">
 
-<meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+<meta property="og:type" content="{{ og_type }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:title" content="{{ page_title | escape }}">
 <meta property="og:description" content="{{ page_description | escape }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:locale" content="{{ site.locale }}">
 <meta property="og:image" content="{{ og_image }}">
+{%- if og_width and og_height %}
 <meta property="og:image:width" content="{{ og_width }}">
 <meta property="og:image:height" content="{{ og_height }}">
+{%- endif %}
 <meta property="og:image:alt" content="{{ og_alt | escape }}">
 {%- if page.url == '/' %}
 <meta property="profile:first_name" content="Jaydatt">
 <meta property="profile:last_name" content="Khodave">
+{%- endif %}
+{%- if page.layout == 'post' %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">
+<meta property="article:author" content="{{ site.canonical_url }}/authors/{{ page.author | slugify }}/">
+{%- if page.categories.first %}
+<meta property="article:section" content="{{ page.categories.first | escape }}">
+{%- endif %}
+{%- for tag in page.tags %}
+<meta property="article:tag" content="{{ tag | escape }}">
+{%- endfor %}
 {%- endif %}
 
 <meta name="twitter:card" content="summary_large_image">
@@ -51,7 +75,6 @@
 
 <link rel="preload" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ '/assets/fonts/instrument-serif-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
 {% include structured-data.html %}

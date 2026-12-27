@@ -1,0 +1,6 @@
+# Authors for blog posts. A post's `author:` front matter must match a `name` here.
+# Each author gets a profile page at /authors/<slug>/.
+- slug: jaydatt-khodave
+  name: Jaydatt Khodave
+  job_title: B.Tech CSE Student | Software & Full-Stack Web Developer
+  bio: Jaydatt Khodave is a B.Tech Computer Science & Engineering student at MGM University who builds software and full-stack web products, and founder of It Is Unique Official.

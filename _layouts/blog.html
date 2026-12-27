@@ -1,0 +1,76 @@
+---
+layout: default
+---
+{%- assign pg = page.paginator -%}
+<header class="page-intro">
+  <div class="container">
+    {%- include breadcrumbs.html -%}
+    <h1 class="page-intro__title">{{ page.heading }}</h1>
+    <p class="page-intro__lead">{{ page.lead }}</p>
+    <form class="search-form" action="{{ '/search/' | relative_url }}" method="get" role="search">
+      <label class="field__label" for="blog-search">Search articles, projects and products</label>
+      <div class="search-form__row">
+        <input class="field__input" type="search" id="blog-search" name="q" autocomplete="off" placeholder="Search the site">
+        <button class="button button--primary" type="submit">Search</button>
+      </div>
+    </form>
+  </div>
+</header>
+
+{%- if site.posts.size == 0 %}
+<section class="section section--first">
+  <div class="container"><p class="empty">No articles have been published yet. Subscribe to the <a href="{{ '/feed.xml' | relative_url }}">Atom feed</a> to hear about new ones.</p></div>
+</section>
+{%- else %}
+{%- if pg.page == 1 and pg.featured.size > 0 %}
+<section class="section section--first" aria-labelledby="featured-articles">
+  <div class="container">
+    <div class="section-head"><h2 class="section-head__title" id="featured-articles">Featured articles</h2></div>
+    <ul class="post-list post-list--featured">
+      {%- for post in pg.featured %}
+      <li>{% include post-card.html post=post heading="h3" loading="eager" %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- if pg.posts.size > 0 %}
+<section class="section{% unless pg.page == 1 and pg.featured.size > 0 %} section--first{% endunless %}" aria-labelledby="recent-articles">
+  <div class="container">
+    <div class="section-head"><h2 class="section-head__title" id="recent-articles">{% if pg.page == 1 %}Recent articles{% else %}Articles, page {{ pg.page }}{% endif %}</h2></div>
+    <ul class="post-list">
+      {%- for post in pg.posts %}
+      <li>{% include post-card.html post=post heading="h3" %}</li>
+      {%- endfor %}
+    </ul>
+    {% include pagination.html paginator=pg %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="section" aria-labelledby="topics-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-head__title" id="topics-title">Browse by topic</h2>
+      <a class="link-more" href="{{ '/feed.xml' | relative_url }}">Atom feed</a>
+    </div>
+    <p class="topic-label">Categories</p>
+    <ul class="chips">
+      {%- assign cat_names = site.categories | sort -%}
+      {%- for cat in cat_names %}
+      {%- assign term = cat[0] | slugify %}
+      <li><a href="{{ '/categories/' | append: term | append: '/' | relative_url }}">{{ cat[0] }} <span class="chips__count">{{ cat[1].size }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    <p class="topic-label">Tags</p>
+    <ul class="chips">
+      {%- assign tag_names = site.tags | sort -%}
+      {%- for tag in tag_names %}
+      {%- assign term = tag[0] | slugify %}
+      <li><a href="{{ '/tags/' | append: term | append: '/' | relative_url }}">{{ tag[0] }} <span class="chips__count">{{ tag[1].size }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

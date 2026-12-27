@@ -1,0 +1,19 @@
+{%- comment -%} Params: post, heading ("h2" | "h3"), loading {%- endcomment -%}
+{%- assign tag = include.heading | default: 'h2' -%}
+{%- assign p = include.post -%}
+<article class="post-card">
+  {%- if p.image and p.image_width %}
+  <a class="post-card__media" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ p.image | relative_url }}" alt="" width="{{ p.image_width }}" height="{{ p.image_height }}" loading="{{ include.loading | default: 'lazy' }}" decoding="async">
+  </a>
+  {%- endif %}
+  <div class="post-card__body">
+    <p class="post-card__meta">
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%-d %B %Y' }}</time>
+      &middot; {{ p.content | reading_time: site.blog.words_per_minute }} min read
+      {%- if p.categories.first %} &middot; {{ p.categories.first }}{% endif %}
+    </p>
+    <{{ tag }} class="post-card__title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></{{ tag }}>
+    <p class="post-card__summary">{{ p.description }}</p>
+  </div>
+</article>

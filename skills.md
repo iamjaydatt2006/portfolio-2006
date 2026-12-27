@@ -10,7 +10,7 @@ lead: Technologies and tools I use to design, build, and ship web products&mdash
   {%- assign slug = group.category | slugify %}
   <section class="section{% if forloop.first %} section--first{% endif %} section__grid" aria-labelledby="{{ slug }}-title">
     <div>
-      <h2 class="section__title" id="{{ slug }}-title"><span class="section__icon" aria-hidden="true"><i class="fa-solid {{ group.icon }}"></i></span>{{ group.category }}</h2>
+      <h2 class="section__title" id="{{ slug }}-title"><span class="section__icon" aria-hidden="true">{% include icon.html name=group.icon %}</span>{{ group.category }}</h2>
       {%- if group.description %}
       <p class="section__note">{{ group.description }}</p>
       {%- endif %}

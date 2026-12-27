@@ -1,0 +1,96 @@
+---
+layout: default
+---
+{%- assign words_per_minute = site.blog.words_per_minute -%}
+{%- assign modified = page.last_modified_at | default: page.date -%}
+{%- assign author_name = page.author | default: site.author.name -%}
+{%- assign author_slug = author_name | slugify -%}
+<article class="article">
+  <header class="page-intro">
+    <div class="container">
+      {%- include breadcrumbs.html -%}
+      <p class="eyebrow">
+        {%- for cat in page.categories %}{% assign cat_slug = cat | slugify %}<a class="eyebrow__link" href="{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}">{{ cat }}</a>{% unless forloop.last %}, {% endunless %}{% endfor -%}
+      </p>
+      <h1 class="page-intro__title article__title">{{ page.title }}</h1>
+      <p class="page-intro__lead">{{ page.description }}</p>
+      <p class="article__meta">
+        By <a href="{{ '/authors/' | append: author_slug | append: '/' | relative_url }}" rel="author">{{ author_name }}</a>
+        &middot; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>
+        {%- assign modified_day = modified | date: '%Y-%m-%d' -%}{%- assign published_day = page.date | date: '%Y-%m-%d' -%}
+        {%- if modified_day != published_day %} &middot; Updated <time datetime="{{ modified | date_to_xmlschema }}">{{ modified | date: '%-d %B %Y' }}</time>{% endif %}
+        &middot; {{ page.content | reading_time: words_per_minute }} min read
+      </p>
+    </div>
+  </header>
+
+  {%- if page.image %}
+  <div class="container">
+    <figure class="article__hero">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="{{ page.image_width }}" height="{{ page.image_height }}" decoding="async" fetchpriority="high">
+    </figure>
+  </div>
+  {%- endif %}
+
+  <div class="container article__wrap">
+    {%- if page.toc %}
+    {%- assign toc_html = content | toc %}
+    {%- if toc_html != '' %}
+    <details class="toc" open>
+      <summary class="toc__title">Table of contents</summary>
+      <nav aria-label="Table of contents">{{ toc_html }}</nav>
+    </details>
+    {%- endif %}
+    {%- endif %}
+
+    <div class="prose prose--article" data-article-body>
+      {{ content }}
+    </div>
+
+    {%- if page.tags.size > 0 %}
+    <div class="article__tags">
+      <h2 class="article__subhead">Tags</h2>
+      <ul class="chips">
+        {%- for tag in page.tags %}
+        {%- assign tag_slug = tag | slugify %}
+        <li><a href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">{{ tag }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+
+    {% include share.html url=canonical title=page.title %}
+
+    {%- assign author = site.data.authors | where: 'name', author_name | first -%}
+    {%- if author %}
+    <aside class="author-box" aria-labelledby="author-box-title">
+      <h2 class="author-box__title" id="author-box-title">About the author</h2>
+      <p><strong><a href="{{ '/authors/' | append: author.slug | append: '/' | relative_url }}">{{ author.name }}</a></strong>. {{ author.bio }}</p>
+    </aside>
+    {%- endif %}
+
+    <nav class="post-nav" aria-label="More articles">
+      {%- if page.previous %}
+      <a class="post-nav__link post-nav__link--newer" href="{{ page.previous.url | relative_url }}" rel="prev"><span class="post-nav__label">Newer article</span><span class="post-nav__title">{{ page.previous.title }}</span></a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="post-nav__link post-nav__link--older" href="{{ page.next.url | relative_url }}" rel="next"><span class="post-nav__label">Older article</span><span class="post-nav__title">{{ page.next.title }}</span></a>
+      {%- endif %}
+    </nav>
+  </div>
+</article>
+
+{%- assign related = site.posts | related_content: page, 'tags,categories', 3, false -%}
+{%- if related.size > 0 %}
+<section class="section" aria-labelledby="related-articles">
+  <div class="container">
+    <div class="section-head"><h2 class="section-head__title" id="related-articles">Related articles</h2><a class="link-more" href="{{ '/blog/' | relative_url }}">All articles</a></div>
+    <ul class="post-list">
+      {%- for post in related %}
+      <li>{% include post-card.html post=post heading="h3" %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+{% include contact-cta.html %}

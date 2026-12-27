@@ -1,0 +1,65 @@
+---
+layout: null
+sitemap: false
+permalink: /llms-full.txt
+---
+# {{ site.title }}: extended index
+
+> {{ site.description | strip_newlines | strip }}
+
+Summaries and canonical links for the public pages of {{ site.canonical_url }}/. Open the linked page for the full content. Generated at build time from the site's data files and collections.
+
+## Owner
+
+{{ site.author.name }} is a {{ site.author.job_title }} from {{ site.author.location }}. Education: {{ site.author.education }} at {{ site.author.university }}, expected {{ site.author.graduation_year }}. Founder of {{ site.organization.name }} ({{ site.organization.url }}), established {{ site.organization.founded }}.
+
+## Projects
+{% for project in site.data.projects %}
+### {{ project.name }}
+
+- URL: {{ site.canonical_url }}/projects/{{ project.slug }}/
+- Category: {{ project.category }}{% if project.status %}
+- Status: {{ project.status }}{% endif %}{% if project.technologies.size > 0 %}
+- Technologies: {{ project.technologies | join: ', ' }}{% endif %}{% if project.url %}
+- Live site: {{ project.url }}{% endif %}{% if project.repo %}
+- Source: {{ project.repo }}{% endif %}
+
+{{ project.summary | strip_html | replace: '&mdash;', '-' }}
+{% endfor %}
+## Products
+{% for product in site.products %}
+### {{ product.title }}
+
+- URL: {{ site.canonical_url }}{{ product.url }}
+- Category: {{ product.category }}
+- Status: {{ product.status }}{% if product.version %}
+- Version: {{ product.version }}{% endif %}{% if product.technologies.size > 0 %}
+- Technologies: {{ product.technologies | join: ', ' }}{% endif %}{% if product.website %}
+- Website: {{ product.website }}{% endif %}{% if product.repo %}
+- Source: {{ product.repo }}{% endif %}
+
+{{ product.description }}
+{% endfor %}
+## Articles
+{% for post in site.posts %}
+### {{ post.title }}
+
+- URL: {{ site.canonical_url }}{{ post.url }}
+- Published: {{ post.date | date: '%Y-%m-%d' }}{% if post.last_modified_at %}
+- Updated: {{ post.last_modified_at | date: '%Y-%m-%d' }}{% endif %}
+- Categories: {{ post.categories | join: ', ' }}{% if post.tags.size > 0 %}
+- Tags: {{ post.tags | join: ', ' }}{% endif %}
+
+{{ post.description }}
+{% endfor %}
+## Skills
+{% for group in site.data.skills %}
+- {{ group.category }}: {{ group.items | join: ', ' }}
+{%- endfor %}
+
+## Education and experience
+
+- [Education]({{ site.canonical_url }}/education/)
+- [Experience]({{ site.canonical_url }}/experience/)
+- [About]({{ site.canonical_url }}/about/)
+- [Contact]({{ site.canonical_url }}/contact/)

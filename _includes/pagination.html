@@ -1,0 +1,14 @@
+{%- comment -%} Params: paginator (page, total_pages, previous_url, next_url) {%- endcomment -%}
+{%- assign pg = include.paginator -%}
+{%- if pg.total_pages > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  <ul class="pagination__list">
+    <li>{% if pg.previous_url %}<a class="pagination__link" href="{{ pg.previous_url | relative_url }}" rel="prev">Newer<span class="sr-only"> articles</span></a>{% else %}<span class="pagination__link is-disabled" aria-hidden="true">Newer</span>{% endif %}</li>
+    {%- for n in (1..pg.total_pages) %}
+    {%- if n == 1 %}{% assign href = '/blog/' %}{% else %}{% capture href %}/blog/page/{{ n }}/{% endcapture %}{% endif %}
+    <li><a class="pagination__link" href="{{ href | relative_url }}"{% if n == pg.page %} aria-current="page"{% endif %}><span class="sr-only">Page </span>{{ n }}</a></li>
+    {%- endfor %}
+    <li>{% if pg.next_url %}<a class="pagination__link" href="{{ pg.next_url | relative_url }}" rel="next">Older<span class="sr-only"> articles</span></a>{% else %}<span class="pagination__link is-disabled" aria-hidden="true">Older</span>{% endif %}</li>
+  </ul>
+</nav>
+{%- endif %}

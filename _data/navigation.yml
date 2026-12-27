@@ -1,10 +1,11 @@
-# `footer_only` items are shown in the footer but not in the header.
+# Header and footer navigation.
+#   header_hidden: true  -> footer only
+#   mobile_only: true    -> shown in the mobile menu only (the wordmark is the home link on desktop)
 - title: Home
   url: /
+  mobile_only: true
 - title: About
   url: /about/
-- title: Projects
-  url: /projects/
 - title: Experience
   url: /experience/
 - title: Skills
@@ -12,5 +13,11 @@
 - title: Education
   url: /education/
   footer_only: true
+- title: Projects
+  url: /projects/
+- title: Products
+  url: /products/
+- title: Blog
+  url: /blog/
 - title: Contact
   url: /contact/

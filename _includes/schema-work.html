@@ -1,0 +1,39 @@
+{%- comment -%}
+  CreativeWork / SoftwareApplication node for a project or product.
+  Params: type, id, name, description, page_url, website, repo, image, technologies,
+          category, app_category, version, published, modified, license, price, currency
+  Optional lines start with a comma so the JSON stays valid whichever fields exist.
+  `offers` is only written when a real `price` is supplied. Nothing is invented.
+{%- endcomment -%}
+    {
+      "@type": {{ include.type | jsonify }},
+      "@id": {{ include.id | jsonify }},
+      "name": {{ include.name | jsonify }},
+      "description": {{ include.description | strip_newlines | strip | jsonify }},
+      "url": {{ include.website | default: include.page_url | jsonify }},
+      "mainEntityOfPage": {{ include.page_url | jsonify }},
+      "author": { "@id": "{{ site.canonical_url }}/#person" },
+      "inLanguage": {{ site.lang | jsonify }}
+      {%- if include.image %},
+      "image": {{ include.image | jsonify }}{% endif %}
+      {%- if include.category %},
+      "genre": {{ include.category | jsonify }}{% endif %}
+      {%- if include.technologies and include.technologies.size > 0 %},
+      "keywords": {{ include.technologies | join: ', ' | jsonify }}{% endif %}
+      {%- if include.repo %},
+      "sameAs": [{{ include.repo | jsonify }}]{% endif %}
+      {%- if include.published %},
+      "datePublished": {{ include.published | jsonify }}{% endif %}
+      {%- if include.modified %},
+      "dateModified": {{ include.modified | jsonify }}{% endif %}
+      {%- if include.license %},
+      "license": {{ include.license | jsonify }}{% endif %}
+      {%- if include.type == 'SoftwareApplication' or include.type == 'WebApplication' %}
+      {%- if include.app_category %},
+      "applicationCategory": {{ include.app_category | jsonify }}{% endif %}
+      {%- if include.version %},
+      "softwareVersion": {{ include.version | jsonify }}{% endif %}
+      {%- if include.price != nil and include.price != '' %},
+      "offers": { "@type": "Offer", "price": {{ include.price | jsonify }}, "priceCurrency": {{ include.currency | default: 'INR' | jsonify }} }{% endif %}
+      {%- endif %}
+    },

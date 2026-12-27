@@ -1,8 +1,12 @@
+{%- comment -%}
+  One JSON-LD @graph per page, assembled from the page type. Each page type emits only
+  schema that is true for that page. Optional values never produce empty properties.
+{%- endcomment -%}
 {%- assign base = site.canonical_url -%}
-{%- assign page_url = base | append: page.url | replace: 'index.html', '' -%}
+{%- assign page_url = canonical -%}
 {%- assign page_desc = page.description | default: site.description | strip_newlines | strip -%}
-{%- if page.url == '/404.html' -%}
-{%- else -%}
+{%- assign page_name = page.seo_title | default: page.title -%}
+{%- unless page.noindex -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,56 +26,61 @@
       "@type": "ProfilePage",
       "@id": "{{ base }}/#webpage",
       "url": "{{ base }}/",
-      "name": {{ page.seo_title | default: site.title | jsonify }},
+      "name": {{ page_name | default: site.title | jsonify }},
       "description": {{ page_desc | jsonify }},
       "isPartOf": { "@id": "{{ base }}/#website" },
       "mainEntity": { "@id": "{{ base }}/#person" },
       "inLanguage": "{{ site.lang }}"
     }
 {%- else %}
-  {%- if page.schema_type == 'AboutPage' %}
+  {%- if page.schema_type == 'AboutPage' or page.schema_type == 'ProfilePage' %}
 {% include schema-person.html %}
     {
       "@type": "ProfilePage",
       "@id": "{{ page_url }}#webpage",
       "url": "{{ page_url }}",
-      "name": {{ page.seo_title | default: page.title | jsonify }},
+      "name": {{ page_name | jsonify }},
       "description": {{ page_desc | jsonify }},
       "isPartOf": { "@id": "{{ base }}/#website" },
       "mainEntity": { "@id": "{{ base }}/#person" },
       "breadcrumb": { "@id": "{{ page_url }}#breadcrumb" },
       "inLanguage": "{{ site.lang }}"
     },
-  {%- elsif page.schema_type == 'CreativeWork' %}
-    {
-      "@type": "CreativeWork",
-      "@id": "{{ page_url }}#project",
-      "url": "{{ page_url }}",
-      "name": {{ page.project.name | jsonify }},
-      "description": {{ page.project.summary | jsonify }},
-      "genre": {{ page.project.category | jsonify }},
-      {%- if page.project.technologies and page.project.technologies.size > 0 %}
-      "keywords": {{ page.project.technologies | join: ', ' | jsonify }},
-      {%- endif %}
-      {%- if page.project.image %}
-      "image": {{ site.canonical_url | append: page.project.image | jsonify }},
-      {%- endif %}
-      {%- if page.project.url %}
-      "sameAs": {{ page.project.url | jsonify }},
-      {%- endif %}
-      "author": { "@id": "{{ base }}/#person" },
-      "isPartOf": { "@id": "{{ base }}/#website" },
-      "mainEntityOfPage": { "@id": "{{ page_url }}#webpage" },
-      "inLanguage": "{{ site.lang }}"
-    },
+  {%- elsif page.layout == 'post' %}
+{% include schema-person.html %}
+{% include schema-blogposting.html page_url=page_url %}
+  {%- elsif page.layout == 'project' %}
+    {%- assign pr = page.project -%}
+    {%- assign pr_image = nil -%}
+    {%- if pr.image %}{% assign pr_image = base | append: pr.image %}{% endif -%}
+{% include schema-work.html type=pr.schema_type id=page_url name=pr.name description=pr.summary page_url=page_url website=pr.url repo=pr.repo image=pr_image technologies=pr.technologies category=pr.category app_category=pr.application_category modified=pr.updated %}
     {
       "@type": "WebPage",
       "@id": "{{ page_url }}#webpage",
       "url": "{{ page_url }}",
-      "name": {{ page.seo_title | default: page.title | jsonify }},
+      "name": {{ page_name | jsonify }},
       "description": {{ page_desc | jsonify }},
       "isPartOf": { "@id": "{{ base }}/#website" },
-      "about": { "@id": "{{ page_url }}#project" },
+      "about": { "@id": "{{ page_url }}" },
+      "breadcrumb": { "@id": "{{ page_url }}#breadcrumb" },
+      "inLanguage": "{{ site.lang }}"
+    },
+  {%- elsif page.layout == 'product' %}
+    {%- assign pd_image = nil -%}
+    {%- if page.image %}{% assign pd_image = base | append: page.image %}{% endif -%}
+    {%- assign pd_published = nil -%}
+    {%- if page.released %}{% assign pd_published = page.released | date_to_xmlschema %}{% endif -%}
+    {%- assign pd_modified = nil -%}
+    {%- if page.last_modified_at %}{% assign pd_modified = page.last_modified_at | date_to_xmlschema %}{% endif -%}
+{% include schema-work.html type=page.schema_type id=page_url name=page.title description=page.description page_url=page_url website=page.website repo=page.repo image=pd_image technologies=page.technologies category=page.category app_category=page.application_category version=page.version published=pd_published modified=pd_modified license=page.license price=page.pricing.price currency=page.pricing.currency %}
+    {
+      "@type": "WebPage",
+      "@id": "{{ page_url }}#webpage",
+      "url": "{{ page_url }}",
+      "name": {{ page_name | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "isPartOf": { "@id": "{{ base }}/#website" },
+      "about": { "@id": "{{ page_url }}" },
       "breadcrumb": { "@id": "{{ page_url }}#breadcrumb" },
       "inLanguage": "{{ site.lang }}"
     },
@@ -80,7 +89,7 @@
       "@type": "{{ page.schema_type | default: 'WebPage' }}",
       "@id": "{{ page_url }}#webpage",
       "url": "{{ page_url }}",
-      "name": {{ page.seo_title | default: page.title | jsonify }},
+      "name": {{ page_name | jsonify }},
       "description": {{ page_desc | jsonify }},
       "isPartOf": { "@id": "{{ base }}/#website" },
       "about": { "@id": "{{ base }}/#person" },
@@ -105,4 +114,4 @@
   ]
 }
 </script>
-{%- endif -%}
+{%- endunless -%}

@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-2006-tests",
+  "private": true,
+  "description": "Browser tests (responsive layout, accessibility, search) for the Jekyll portfolio. Not used at build time.",
+  "scripts": {
+    "test": "playwright test",
+    "test:install": "playwright install --with-deps chromium"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.52.0"
+  }
+}

@@ -1,7 +1,7 @@
-name: Jekyll build
+name: Jekyll build and checks
 
-# Build validation only. Cloudflare Pages deploys production from `main`
-# through its own Git integration. Nothing is deployed from here.
+# Validation only. Cloudflare Pages deploys production from `main` and builds
+# previews for pull requests through its own Git integration. Nothing is deployed here.
 on:
   push:
     branches: [main]
@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    name: Build and validate
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -31,26 +32,56 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      # Fails on invalid front matter, Liquid errors and invalid content references
+      # (see _plugins/portfolio_content.rb and _plugins/project_pages.rb).
       - name: Build site
         run: bundle exec jekyll build --strict_front_matter --trace
 
+      # Titles, descriptions, canonicals, JSON-LD, images, alt text, internal links,
+      # sitemap, robots.txt, feed, search index, llms.txt and generated pages.
       - name: Validate generated output
+        run: bundle exec ruby scripts/validate_site.rb _site
+
+      - name: Upload built site for browser tests
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 1
+
+  browser-tests:
+    name: Responsive layout and accessibility
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies and Chromium
         run: |
-          set -eu
-          required="index.html 404.html robots.txt sitemap.xml _headers \
-            about/index.html projects/index.html experience/index.html \
-            skills/index.html education/index.html contact/index.html \
-            assets/css/main.css assets/js/main.js"
-          for f in $required; do
-            test -s "_site/$f" || { echo "::error::Missing or empty _site/$f"; exit 1; }
-          done
-          # Every project in the data file must have a generated detail page.
-          for slug in $(grep -E '^- slug:' _data/projects.yml | awk '{print $3}'); do
-            test -s "_site/projects/$slug/index.html" || { echo "::error::Missing project page: $slug"; exit 1; }
-          done
-          # Canonical URLs must use the production domain.
-          if grep -rIl "localhost" _site --include="*.html" --include="*.xml" --include="*.txt"; then
-            echo "::error::Found localhost in generated output"; exit 1
-          fi
-          grep -q 'rel="canonical" href="https://jaydatt.pages.dev/"' _site/index.html
-          echo "Output looks good: $(find _site -name '*.html' | wc -l) HTML files"
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        run: npx playwright test
+
+      - name: Upload test report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results
+          retention-days: 7

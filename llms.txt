@@ -1,0 +1,65 @@
+---
+layout: null
+sitemap: false
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description | strip_newlines | strip }}
+
+This is the personal portfolio of {{ site.author.name }}: {{ site.author.job_title }}, based in {{ site.author.location }}. The site is a static Jekyll site. Every page below is public, and the content is original work by the site owner.
+
+## Owner
+
+- Name: {{ site.author.name }}
+- Role: {{ site.author.job_title }}
+- Education: {{ site.author.education }}, {{ site.author.university }} (expected {{ site.author.graduation_year }})
+- Organization founded: {{ site.organization.name }} ({{ site.organization.url }}), {{ site.organization.founded }}
+- Contact: {{ site.author.email }}
+- GitHub: {{ site.social.github }}
+- LinkedIn: {{ site.social.linkedin }}
+
+## Main pages
+
+- [Home]({{ site.canonical_url }}/): Introduction and selected work
+- [About]({{ site.canonical_url }}/about/): Background, focus and approach
+- [Experience]({{ site.canonical_url }}/experience/): Independent work and project experience
+- [Skills]({{ site.canonical_url }}/skills/): Technologies grouped by area
+- [Education]({{ site.canonical_url }}/education/): Academic background
+- [Contact]({{ site.canonical_url }}/contact/): How to reach {{ site.author.short_name }}
+- [Search]({{ site.canonical_url }}/search/): Site-wide search
+
+## Projects
+
+- [All projects]({{ site.canonical_url }}/projects/)
+{%- for project in site.data.projects %}
+- [{{ project.name }}]({{ site.canonical_url }}/projects/{{ project.slug }}/): {{ project.summary | strip_html | replace: '&mdash;', '-' }}
+{%- endfor %}
+
+## Products
+
+- [All products]({{ site.canonical_url }}/products/)
+{%- for product in site.products %}
+- [{{ product.title }}]({{ site.canonical_url }}{{ product.url }}): {{ product.description }}
+{%- endfor %}
+
+## Blog
+
+- [All articles]({{ site.canonical_url }}/blog/)
+- [Atom feed]({{ site.canonical_url }}/feed.xml)
+{%- for post in site.posts limit: 20 %}
+- [{{ post.title }}]({{ site.canonical_url }}{{ post.url }}): {{ post.description }}
+{%- endfor %}
+
+## Machine-readable resources
+
+- [Sitemap]({{ site.canonical_url }}/sitemap.xml)
+- [Atom feed]({{ site.canonical_url }}/feed.xml)
+- [Search index (JSON)]({{ site.canonical_url }}/search.json)
+- [Extended index]({{ site.canonical_url }}/llms-full.txt)
+- [Guidance for AI agents]({{ site.canonical_url }}/agents.md)
+
+## Optional
+
+- [robots.txt]({{ site.canonical_url }}/robots.txt)
+- [security.txt]({{ site.canonical_url }}/.well-known/security.txt)

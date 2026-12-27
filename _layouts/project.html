@@ -8,10 +8,13 @@ layout: default
     <p class="eyebrow">{{ project.category }}{% if project.status %} &middot; {{ project.status }}{% endif %}</p>
     <h1 class="page-intro__title">{{ project.name }}</h1>
     <p class="page-intro__lead">{{ project.summary }}</p>
-    {%- if project.url or project.repo %}
+    {%- if project.url or project.repo or project.docs %}
     <div class="actions">
       {%- if project.url %}
       <a class="button button--primary" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">Visit live site<span class="sr-only"> (opens in new tab)</span></a>
+      {%- endif %}
+      {%- if project.docs %}
+      <a class="button" href="{{ project.docs }}" target="_blank" rel="noopener noreferrer">Documentation<span class="sr-only"> (opens in new tab)</span></a>
       {%- endif %}
       {%- if project.repo %}
       <a class="button" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">View source code<span class="sr-only"> (opens in new tab)</span></a>
@@ -39,11 +42,18 @@ layout: default
       {%- if project.year %}
       <div><dt>Year</dt><dd>{{ project.year }}</dd></div>
       {%- endif %}
+      {%- if project.start_date %}<div><dt>Started</dt><dd>{{ project.start_date | date: '%B %Y' }}</dd></div>{% endif %}
+      {%- if project.completed_date %}<div><dt>Completed</dt><dd>{{ project.completed_date | date: '%B %Y' }}</dd></div>{% endif %}
+      {%- if project.updated %}<div><dt>Last updated</dt><dd><time datetime="{{ project.updated | date_to_xmlschema }}">{{ project.updated | date: '%-d %B %Y' }}</time></dd></div>{% endif %}
+      {%- if project.release %}<div><dt>Release</dt><dd>{% if project.release.version %}v{{ project.release.version }}{% endif %}{% if project.release.date %} ({{ project.release.date | date: '%-d %B %Y' }}){% endif %}{% if project.release.url %} <a href="{{ project.release.url }}" target="_blank" rel="noopener noreferrer">Release notes<span class="sr-only"> (opens in new tab)</span></a>{% endif %}</dd></div>{% endif %}
       {%- if project.technologies and project.technologies.size > 0 %}
       <div><dt>Technologies</dt><dd>{{ project.technologies | join: ', ' }}</dd></div>
       {%- endif %}
       {%- if project.url %}
       <div><dt>Live site</dt><dd><a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.url | remove: 'https://' | remove: 'http://' | split: '/' | join: '/' }}<span class="sr-only"> (opens in new tab)</span></a></dd></div>
+      {%- endif %}
+      {%- if project.docs %}
+      <div><dt>Documentation</dt><dd><a href="{{ project.docs }}" target="_blank" rel="noopener noreferrer">{{ project.docs | remove: 'https://' | remove: 'http://' }}<span class="sr-only"> (opens in new tab)</span></a></dd></div>
       {%- endif %}
       {%- if project.repo %}
       <div><dt>Source</dt><dd><a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">{{ project.repo | remove: 'https://' | remove: 'http://' }}<span class="sr-only"> (opens in new tab)</span></a></dd></div>
@@ -80,6 +90,33 @@ layout: default
 </section>
 {%- endif %}
 
+{%- if project.challenges and project.challenges.size > 0 %}
+<section class="section" aria-labelledby="challenges-title">
+  <div class="container section__grid">
+    <h2 class="section__title" id="challenges-title">Challenges</h2>
+    <div class="section__body"><ul class="list-rules">{% for item in project.challenges %}<li>{{ item }}</li>{% endfor %}</ul></div>
+  </div>
+</section>
+{%- endif %}
+{%- if project.solutions and project.solutions.size > 0 %}
+<section class="section" aria-labelledby="solutions-title">
+  <div class="container section__grid">
+    <h2 class="section__title" id="solutions-title">Solutions</h2>
+    <div class="section__body"><ul class="list-rules">{% for item in project.solutions %}<li>{{ item }}</li>{% endfor %}</ul></div>
+  </div>
+</section>
+{%- endif %}
+
+{%- assign product_link = site.products | where: 'project', project.slug | first -%}
+{%- if product_link %}
+<section class="section" aria-labelledby="project-product">
+  <div class="container section__grid">
+    <h2 class="section__title" id="project-product">Product page</h2>
+    <div class="section__body prose"><p><a href="{{ product_link.url | relative_url }}">See {{ product_link.title }} in the product directory</a> for version, status and links.</p></div>
+  </div>
+</section>
+{%- endif %}
+
 {%- if project.screenshots and project.screenshots.size > 0 %}
 <section class="section" aria-labelledby="screens-title">
   <div class="container section__grid">
@@ -93,16 +130,16 @@ layout: default
 </section>
 {%- endif %}
 
-{%- assign related = site.data.projects | where_exp: 'p', 'p.slug != project.slug' -%}
+{%- assign related = site.data.projects | related_content: project, 'category,technologies', 3, true -%}
 {%- if related.size > 0 %}
 <section class="section" aria-labelledby="related-title">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-head__title" id="related-title">More projects</h2>
+      <h2 class="section-head__title" id="related-title">Related projects</h2>
       <a class="link-more" href="{{ '/projects/' | relative_url }}">All projects</a>
     </div>
     <ul class="grid-projects">
-      {%- for item in related limit: 3 %}
+      {%- for item in related %}
       <li>{% include project-card.html project=item variant="card" heading="h3" %}</li>
       {%- endfor %}
     </ul>

@@ -1,0 +1,26 @@
+{%- comment -%} Params: product (a document from the products collection), heading, loading {%- endcomment -%}
+{%- assign tag = include.heading | default: 'h3' -%}
+{%- assign p = include.product -%}
+<article class="project project--card">
+  {%- if p.image %}
+  <a class="project__media" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ p.image | relative_url }}" alt="" width="{{ p.image_width }}" height="{{ p.image_height }}" loading="{{ include.loading | default: 'lazy' }}" decoding="async">
+  </a>
+  {%- endif %}
+  <div class="project__body">
+    <p class="project__category">{{ p.category }}{% if p.version %} &middot; v{{ p.version }}{% endif %} &middot; <span class="status-badge status-badge--{{ p.status | slugify }}">{{ p.status }}</span></p>
+    <{{ tag }} class="project__name"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></{{ tag }}>
+    <p class="project__summary">{{ p.description }}</p>
+    {%- if p.technologies and p.technologies.size > 0 %}
+    <ul class="tags" aria-label="Technologies">
+      {%- for t in p.technologies %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+    {%- endif %}
+    <ul class="project__links">
+      <li><a href="{{ p.url | relative_url }}">View details<span class="sr-only"> for {{ p.title }}</span></a></li>
+      {%- if p.website %}
+      <li><a href="{{ p.website }}" target="_blank" rel="noopener noreferrer">Website<span class="sr-only"> for {{ p.title }} (opens in new tab)</span></a></li>
+      {%- endif %}
+    </ul>
+  </div>
+</article>

@@ -16,7 +16,8 @@
         "@type": "CollegeOrUniversity",
         "name": {{ site.author.university | jsonify }}
       },
-      "knowsAbout": [{% for group in site.data.skills %}{% for item in group.items %}{{ item | jsonify }}{% unless forloop.last and forloop.parentloop.last %}, {% endunless %}{% endfor %}{% endfor %}],
+      {%- assign known = site.data.skills | map: 'items' | join: '|' | split: '|' | uniq %}
+      "knowsAbout": {{ known | jsonify }},
       "sameAs": [
         {{ site.social.github | jsonify }},
         {{ site.social.linkedin | jsonify }}

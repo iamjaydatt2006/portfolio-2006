@@ -1,0 +1,12 @@
+{%- comment -%} Params: url (absolute), title. Plain links, so sharing works without JavaScript. {%- endcomment -%}
+{%- assign u = include.url | url_encode -%}
+{%- assign t = include.title | url_encode -%}
+<div class="share">
+  <h2 class="share__title">Share this article</h2>
+  <ul class="share__list">
+    <li><a href="https://twitter.com/intent/tweet?url={{ u }}&amp;text={{ t }}" target="_blank" rel="noopener noreferrer">{% include icon.html name="twitter" %} X<span class="sr-only"> (opens in new tab)</span></a></li>
+    <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ u }}" target="_blank" rel="noopener noreferrer">{% include icon.html name="linkedin" %} LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
+    <li><a href="mailto:?subject={{ t }}&amp;body={{ u }}">{% include icon.html name="mail" %} Email</a></li>
+    <li><button type="button" class="share__copy" data-copy="{{ include.url }}" hidden>{% include icon.html name="link" %} <span data-copy-label>Copy link</span></button></li>
+  </ul>
+</div>

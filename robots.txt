@@ -2,6 +2,7 @@
 layout: null
 sitemap: false
 ---
+# Public site: all content, CSS, JavaScript, images and fonts may be crawled.
 User-agent: *
 Allow: /
 

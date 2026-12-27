@@ -43,9 +43,9 @@ lead: A B.Tech CSE student and software developer from Maharashtra, India, build
     <h2 class="section__title" id="links-title">Elsewhere</h2>
     <div class="section__body">
       <ul class="list-rules">
-        <li><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub<span class="sr-only"> (opens in new tab)</span></a> <span class="muted"> &mdash; projects and source code</span></li>
-        <li><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn<span class="sr-only"> (opens in new tab)</span></a> <span class="muted"> &mdash; professional profile</span></li>
-        <li><a href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ site.author.email }}</a></li>
+        <li><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank">{% include icon.html name="github" %} GitHub<span class="sr-only"> (opens in new tab)</span></a> <span class="muted"> &mdash; projects and source code</span></li>
+        <li><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank">{% include icon.html name="linkedin" %} LinkedIn<span class="sr-only"> (opens in new tab)</span></a> <span class="muted"> &mdash; professional profile</span></li>
+        <li><a href="mailto:{{ site.author.email }}">{% include icon.html name="mail" %} {{ site.author.email }}</a></li>
       </ul>
     </div>
   </section>

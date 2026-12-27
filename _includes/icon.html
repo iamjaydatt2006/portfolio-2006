@@ -1,0 +1,3 @@
+{%- comment -%} Inline SVG icon. Param: name (a key in _data/icons.yml). Decorative: always aria-hidden. {%- endcomment -%}
+{%- assign icon_data = site.data.icons[include.name] -%}
+<svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"{% if icon_data.kind == 'stroke' %} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"{% else %} fill="currentColor"{% endif %}>{{ icon_data.body }}</svg>

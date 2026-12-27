@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<header class="page-intro">
+  <div class="container">
+    {%- include breadcrumbs.html -%}
+    <p class="eyebrow">{% case page.archive_kind %}{% when 'category' %}Category{% when 'tag' %}Tag{% else %}Author{% endcase %}</p>
+    <h1 class="page-intro__title">{{ page.heading }}</h1>
+    {%- if page.archive_author %}
+    <p class="page-intro__lead">{{ page.archive_author.bio }}</p>
+    <ul class="hero__links" aria-label="Profiles">
+      <li><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank">{% include icon.html name="github" %}GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+      <li><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank">{% include icon.html name="linkedin" %}LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
+      <li><a href="{{ '/about/' | relative_url }}">About {{ site.author.short_name }}</a></li>
+    </ul>
+    {%- else %}
+    <p class="page-intro__lead">{{ page.archive_posts.size }} {% if page.archive_posts.size == 1 %}article{% else %}articles{% endif %} filed under {{ page.heading }}.</p>
+    {%- endif %}
+  </div>
+</header>
+
+<section class="section section--first" aria-labelledby="archive-posts">
+  <div class="container">
+    <div class="section-head"><h2 class="section-head__title" id="archive-posts">Articles</h2><a class="link-more" href="{{ '/blog/' | relative_url }}">All articles</a></div>
+    {%- if page.archive_posts.size > 0 %}
+    <ul class="post-list">
+      {%- for post in page.archive_posts %}
+      <li>{% include post-card.html post=post heading="h3" %}</li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="empty">No articles by this author have been published yet.</p>
+    {%- endif %}
+  </div>
+</section>

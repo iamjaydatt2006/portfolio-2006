@@ -15,18 +15,17 @@ hide_cta: true
       </p>
       <p class="muted contact-note">Email is the best way to reach me. I read every message.</p>
       <div class="actions">
-        <a class="button button--primary" href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Send an email</a>
-        <button class="button" type="button" data-copy="{{ site.author.email }}" hidden><i class="fa-regular fa-copy" aria-hidden="true"></i> Copy email address</button>
+        <a class="button button--primary" href="mailto:{{ site.author.email }}">{% include icon.html name="mail" %} Send an email</a>
+        <button class="button" type="button" data-copy="{{ site.author.email }}" hidden>{% include icon.html name="copy" %} <span data-copy-label>Copy email address</span></button>
       </div>
-      <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
-      <p class="copy-feedback" aria-hidden="true" data-copy-visible></p>
+            <p class="copy-feedback" data-copy-visible></p>
 
       <dl class="contact__list">
         <div><dt>Name</dt><dd>{{ site.author.name }}</dd></div>
         <div><dt>Location</dt><dd>{{ site.author.location }}</dd></div>
         <div><dt>Email</dt><dd><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-github" aria-hidden="true"></i> {{ site.social.github | remove: 'https://' }}<span class="sr-only"> (opens in new tab)</span></a></dd></div>
-        <div><dt>LinkedIn</dt><dd><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> {{ site.social.linkedin | remove: 'https://www.' | remove: 'https://' | split: '/' | join: '/' }}<span class="sr-only"> (opens in new tab)</span></a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank">{% include icon.html name="github" %} {{ site.social.github | remove: 'https://' }}<span class="sr-only"> (opens in new tab)</span></a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="{{ site.social.linkedin }}" rel="me noopener noreferrer" target="_blank">{% include icon.html name="linkedin" %} {{ site.social.linkedin | remove: 'https://www.' | remove: 'https://' | split: '/' | join: '/' }}<span class="sr-only"> (opens in new tab)</span></a></dd></div>
       </dl>
     </div>
   </div>

@@ -54,12 +54,35 @@ og_image: /assets/images/og-image.png
 og_image_alt: "Jaydatt Khodave, B.Tech CSE student and software & full-stack web developer"
 theme_color: "#ffffff"
 
-plugins:
-  - jekyll-sitemap
+# sitemap.xml, feed.xml, search.json, llms.txt and robots.txt are Liquid templates in the
+# repository root, so no plugins are needed.
+timezone: Asia/Kolkata
+
+# --- Blog ------------------------------------------------------------------
+blog:
+  title: Blog
+  description: Articles by Jaydatt Khodave on software engineering, full-stack web development, and building digital products.
+  per_page: 6          # articles per page on /blog/
+  words_per_minute: 200
+
+# Pretty URLs for pages are set above (permalink: pretty).
+collections:
+  products:
+    output: true
+    permalink: /products/:name/
+
+# Products and posts are authored in Markdown with front matter; see README.md.
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  auto_ids: true
+  hard_wrap: false
 
 # Cloudflare Pages reads `_headers` from the output directory.
 include:
   - _headers
+  - .well-known
 
 exclude:
   - README.md
@@ -68,7 +91,11 @@ exclude:
   - vendor
   - node_modules
   - scripts
+  - tests
   - tmp
+  - package.json
+  - package-lock.json
+  - playwright.config.js
 
 sass:
   style: compressed
@@ -85,3 +112,23 @@ defaults:
       type: pages
     values:
       layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:slug/
+      author: Jaydatt Khodave
+      toc: true
+      parent_title: Blog
+      parent_url: /blog/
+      search_type: Article
+  - scope:
+      path: ""
+      type: products
+    values:
+      layout: product
+      parent_title: Products
+      parent_url: /products/
+      search_type: Product
+      schema_type: SoftwareApplication

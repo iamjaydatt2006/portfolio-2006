@@ -1,0 +1,15 @@
+// Syntax highlighting (Rouge). Colors keep at least 4.5:1 contrast on --color-surface.
+.highlight {
+  color: #1f2328;
+
+  .c, .cm, .c1, .cs, .cp, .cd { color: #57606a; font-style: italic; }
+  .k, .kd, .kn, .kp, .kr, .kt, .kc, .ow { color: #8250df; }
+  .nf, .nx, .nc, .nn, .nt { color: #0550ae; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss { color: #0a5d2c; }
+  .m, .mi, .mf, .mh, .mo, .il { color: #0550ae; }
+  .na, .nb, .bp, .nv, .vc, .vg, .vi { color: #953800; }
+  .o, .p { color: #1f2328; }
+  .err { color: #a40e26; }
+  .gd { color: #a40e26; }
+  .gi { color: #0a5d2c; }
+}

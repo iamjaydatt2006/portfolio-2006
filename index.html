@@ -33,6 +33,39 @@ permalink: /
   </div>
 </section>
 
+{%- assign home_products = site.products | where: 'featured', true -%}
+{%- if home_products.size > 0 %}
+<section class="section" aria-labelledby="products-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-head__title" id="products-title">Products</h2>
+      <a class="link-more" href="{{ '/products/' | relative_url }}">All products</a>
+    </div>
+    <ul class="grid-projects">
+      {%- for product in home_products limit: 3 %}
+      <li>{% include product-card.html product=product heading="h3" %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- if site.posts.size > 0 %}
+<section class="section" aria-labelledby="writing-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-head__title" id="writing-title">Latest writing</h2>
+      <a class="link-more" href="{{ '/blog/' | relative_url }}">All articles</a>
+    </div>
+    <ul class="post-list">
+      {%- for post in site.posts limit: 3 %}
+      <li>{% include post-card.html post=post heading="h3" %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
 <section class="section" aria-labelledby="interests-title">
   <div class="container">
     <div class="section-head">
@@ -42,7 +75,7 @@ permalink: /
     <ul class="interests">
       {%- for item in site.data.interests %}
       <li>
-        <span class="interests__icon" aria-hidden="true"><i class="fa-solid {{ item.icon }}"></i></span>
+        <span class="interests__icon" aria-hidden="true">{% include icon.html name=item.icon %}</span>
         <h3 class="interests__title">{{ item.title }}</h3>
         <p>{{ item.text }}</p>
       </li>

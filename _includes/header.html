@@ -10,15 +10,14 @@
         <ul class="site-nav__list">
           {%- for item in site.data.navigation %}
           {%- unless item.footer_only %}
+          {%- assign current = false -%}
           {%- if item.url == '/' %}
-            {%- assign current = false -%}
             {%- if page.url == '/' %}{% assign current = true %}{% endif %}
           {%- else %}
             {%- assign prefix = page.url | slice: 0, item.url.size -%}
-            {%- assign current = false -%}
-            {%- if prefix == item.url %}{% assign current = true %}{% endif %}
+            {%- if prefix == item.url or page.nav_url == item.url %}{% assign current = true %}{% endif %}
           {%- endif %}
-          <li><a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          <li{% if item.mobile_only %} class="is-mobile-only"{% endif %}><a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
           {%- endunless %}
           {%- endfor %}
         </ul>
@@ -27,7 +26,8 @@
         {%- if resume %}
         <a class="button button--small" href="{{ site.resume_path | relative_url }}">Resume</a>
         {%- endif %}
-        <a class="header-link" href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub<span class="sr-only"> (opens in new tab)</span></a>
+        <a class="header-link" href="{{ '/search/' | relative_url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>{% include icon.html name="search" %}<span class="header-link__text">Search</span></a>
+        <a class="header-link" href="{{ site.social.github }}" rel="me noopener noreferrer" target="_blank">{% include icon.html name="github" %}<span class="header-link__text">GitHub</span><span class="sr-only"> (opens in new tab)</span></a>
       </div>
     </div>
   </div>

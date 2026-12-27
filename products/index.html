@@ -1,0 +1,58 @@
+---
+title: Products
+seo_title: Products | Jaydatt Khodave
+description: Software products, web applications and developer tools built or maintained by Jaydatt Khodave, with status, technologies and links.
+permalink: /products/
+lead: Software products and tools I build or maintain, with current status and links.
+schema_type: CollectionPage
+search_type: Page
+---
+{%- assign products = site.products | sort: 'title' -%}
+{%- assign featured = products | where: 'featured', true -%}
+{%- assign dated = products | where_exp: 'p', 'p.last_modified_at' | sort: 'last_modified_at' | reverse -%}
+{%- assign categories = products | collect_values: 'category' -%}
+{%- assign technologies = products | collect_values: 'technologies' -%}
+
+{%- if products.size == 0 %}
+<section class="section section--first"><div class="container"><p class="empty">Products will be listed here once they are published.</p></div></section>
+{%- else %}
+{%- if featured.size > 0 and products.size > featured.size %}
+<section class="section section--first" aria-labelledby="featured-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-head__title" id="featured-title">Featured</h2></div>
+    <ul class="grid-projects">
+      {%- for product in featured %}
+      <li>{% include product-card.html product=product heading="h3" loading="eager" %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- if dated.size > 1 %}
+<section class="section" aria-labelledby="recent-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-head__title" id="recent-title">Recently updated</h2></div>
+    <ul class="grid-projects">
+      {%- for product in dated limit: 3 %}
+      <li>{% include product-card.html product=product heading="h3" %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section{% if featured.size == 0 or products.size == featured.size %} section--first{% endif %}" aria-labelledby="all-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-head__title" id="all-title">All products</h2></div>
+    {%- if products.size > 1 %}
+    {% include listing-filter.html noun="products" id="products" categories=categories technologies=technologies %}
+    {%- endif %}
+    <ul class="grid-projects" data-filter-items>
+      {%- for product in products %}
+      <li data-category="{{ product.category | downcase | escape }}" data-tech="{{ product.technologies | lowercase_join | escape }}" data-text="{{ product.title | append: ' ' | append: product.description | append: ' ' | append: product.category | downcase | escape }}">{% include product-card.html product=product heading="h3" %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

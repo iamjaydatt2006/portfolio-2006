@@ -1,0 +1,27 @@
+---
+title: Tags
+seo_title: Blog tags | Jaydatt Khodave
+description: Browse articles on the Jaydatt Khodave blog by tag.
+permalink: /tags/
+lead: Browse blog articles by tag.
+parent_title: Blog
+parent_url: /blog/
+nav_url: /blog/
+schema_type: CollectionPage
+search_exclude: true
+---
+<section class="section section--first">
+  <div class="container">
+    {%- if site.tags.size > 0 %}
+    <ul class="chips chips--large">
+      {%- assign names = site.tags | sort -%}
+      {%- for tag in names %}
+      {%- assign term = tag[0] | slugify %}
+      <li><a href="{{ '/tags/' | append: term | append: '/' | relative_url }}">{{ tag[0] }} <span class="chips__count">{{ tag[1].size }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="empty">No tags yet.</p>
+    {%- endif %}
+  </div>
+</section>

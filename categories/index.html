@@ -1,0 +1,27 @@
+---
+title: Categories
+seo_title: Blog categories | Jaydatt Khodave
+description: Browse articles on the Jaydatt Khodave blog by category.
+permalink: /categories/
+lead: Browse blog articles by category.
+parent_title: Blog
+parent_url: /blog/
+nav_url: /blog/
+schema_type: CollectionPage
+search_exclude: true
+---
+<section class="section section--first">
+  <div class="container">
+    {%- if site.categories.size > 0 %}
+    <ul class="chips chips--large">
+      {%- assign names = site.categories | sort -%}
+      {%- for cat in names %}
+      {%- assign term = cat[0] | slugify %}
+      <li><a href="{{ '/categories/' | append: term | append: '/' | relative_url }}">{{ cat[0] }} <span class="chips__count">{{ cat[1].size }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="empty">No categories yet.</p>
+    {%- endif %}
+  </div>
+</section>

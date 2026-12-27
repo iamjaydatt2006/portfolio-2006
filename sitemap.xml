@@ -1,0 +1,20 @@
+---
+layout: null
+sitemap: false
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign entries = site.pages | concat: site.posts | concat: site.products %}
+{%- for entry in entries %}
+{%- if entry.sitemap == false or entry.noindex == true or entry.redirect_to or entry.title == nil %}{% continue %}{% endif %}
+{%- if entry.canonical_url != nil and entry.canonical_url != '' %}{% continue %}{% endif %}
+{%- assign lastmod = entry.last_modified_at | default: entry.date %}
+  <url>
+    <loc>{{ site.canonical_url }}{{ entry.url | replace: 'index.html', '' }}</loc>
+    {%- if lastmod %}
+    <lastmod>{{ lastmod | date_to_xmlschema }}</lastmod>
+    {%- endif %}
+  </url>
+{%- endfor %}
+</urlset>
